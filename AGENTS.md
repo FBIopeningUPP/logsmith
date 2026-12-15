@@ -2,7 +2,22 @@
 
 Terminal app. Shipped as a Hack Club project; coded time is tracked with Hackatime.
 
-Status: repo skeleton only. No application code yet.
+Status: slice 1 built — three views (Journal, Files, Git), journal parse/new/edit/delete, checks,
+files tree, git stage/commit/push with the no-entry guard. Full spec in `docs/spec.md`.
+
+## Layout
+
+```
+cmd/logsmith        entry point, subcommand dispatch
+internal/journal    JOURNAL.md parse, entries, checks
+internal/gitx       git binary wrapper: status, stage, commit, push, log
+internal/files      tree walk with changed/staged/journal markers, previews
+internal/tui        bubbletea model: header, tabs, three views
+```
+
+Run `go run ./cmd/logsmith` inside a repo. `go test ./...`, `go vet ./...`.
+`LOGSMITH_PREVIEW=1 LOGSMITH_PREVIEW_ROOT=<dir> go test ./internal/tui -run PreviewFrames -v`
+prints the three rendered views without needing a real terminal.
 
 ## Open questions (answer these before building)
 
@@ -29,6 +44,19 @@ Status: repo skeleton only. No application code yet.
 - Project name comes from git (`logsmith`). Hackatime counts a gap between heartbeats up to 120 s,
   so idle time does not accrue.
 - Editor heartbeats only use this cfg when the editor is launched from a shell in this repo.
+
+## Tracking during agent work
+
+The user enabled agent heartbeats alongside their own editor tracking. After editing files here, emit one
+real heartbeat per touched file (never invented timestamps, never backfill):
+
+```
+~/.capy/work/hb-logsmith.sh <path-relative-to-repo>
+```
+
+That helper runs wakatime-cli with the project cfg, `--category "ai coding"` and `--sync-ai-disabled` so it
+records the edit without importing machine-wide AI transcripts. Hackatime only credits gaps of 120 s or
+less between heartbeats, so a lone heartbeat after a pause adds zero minutes.
 
 ## Decisions
 

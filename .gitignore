@@ -9,3 +9,9 @@ node_modules/
 dist/
 build/
 target/
+
+# built binary
+/logsmith
+wakatime-internal-ai-parsing.json
+ai-sqlite/
+ai-timestamps/

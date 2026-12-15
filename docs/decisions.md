@@ -26,3 +26,15 @@ is done through shell writes there. Consequence: `pr_create` needs a pushed bran
 
 `AGENTS.md` (read automatically each session), `docs/spec.md` (what to build), `docs/decisions.md` (why).
 Kept short so they stay accurate.
+
+## 0005 — Go + Bubbletea/Lipgloss
+
+One static binary, no runtime to install for anyone who clones the repo, and the module proxy was
+verified reachable on this machine. Photo shrinking will add `golang.org/x/image` when the photo
+pipeline lands.
+
+## 0006 — Build in slices, three views first
+
+Slice 1 is the three views with real journal/git/files behaviour behind them. Photo attach, hardware
+inspectors (`internal/hw`), the Timeline tab and the `new`/`check`/`export` commands follow as
+separate slices so each one ships working.

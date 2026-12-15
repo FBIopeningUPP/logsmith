@@ -249,4 +249,4 @@ func writeLines(path string, lines []string) error {
 
 // Problems lists the journal-level issues worth showing in the header and the
 // checks view. It never reports problems for entries other than the ones given.
-func (j *Journal) Problems() []Problem { return problems(j) }
+func (j *Journal) Problems() []Problem { return j.problems() }
