@@ -1,0 +1,11 @@
+# Hackatime / WakaTime local state (never commit: holds the API key)
+.wakatime.cfg
+wakatime.log
+wakatime-internal.cfg
+offline_heartbeats.bdb
+
+# Dependencies and build output
+node_modules/
+dist/
+build/
+target/
